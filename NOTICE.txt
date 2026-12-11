@@ -1,0 +1,7 @@
+Engine: Stockfish.js 17.1 Lite single-threaded. Unmodified JS and WASM files from the stockfish 17.1.0 npm release. GPLv3; see Stockfish-COPYING.txt. Stockfish and Stockfish.js credits are in the original JS header.
+Corresponding source and build instructions: https://github.com/nmrugg/stockfish.js/tree/602fd7e1a571a2be71f242942db90483731f2a1f
+Release archive: https://registry.npmjs.org/stockfish/-/stockfish-17.1.0.tgz
+Rules: chess.js 1.4.0, BSD-2-Clause; see chess-js-LICENSE.txt.
+Piece images: Colin M. L. Burnett, as rendered by python-chess 1.11.2. Distributed here under the GPL; see Stockfish-COPYING.txt.
+https://python-chess.readthedocs.io/en/latest/svg.html
+Chess moves: first 12 plies of the classical Norway Chess 2025 games, as recorded by The Week in Chess: https://theweekinchess.com/chessnews/events/13th-norway-chess-2025

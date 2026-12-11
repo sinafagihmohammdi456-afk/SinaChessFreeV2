@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>خانهٔ شطرنج</title><link rel="stylesheet" href="static/style.css">
+<script src="https://telegram.org/js/telegram-web-app.js"></script><script type="module" src="static/app.js"></script></head>
+<body><main><header><div class="brand"><span class="crest" aria-hidden="true">♞</span><h1>خانهٔ شطرنج</h1></div><button id="nav" hidden>آمار من</button></header>
+<p id="note" hidden>ذخیرهٔ ابری تلگرام در دسترس نیست؛ بازی‌ها فقط روی همین دستگاه ذخیره می‌شوند.</p>
+<p id="status" role="status">در حال اتصال به بازی…</p><button id="sync" hidden>همگام‌سازی</button>
+<section id="lobby" hidden><h2>انتخاب حریف</h2><p>با مهره‌های سفید بازی می‌کنی. یک سطح را انتخاب کن.</p><div id="levels"></div></section>
+<section id="play" hidden><div class="players"><strong id="opponent"></strong><small id="turn"></small></div>
+<div class="frame"><div id="board" dir="ltr" aria-label="صفحهٔ شطرنج"></div></div>
+<div class="tools"><button id="hint">راهنما <bdi>Hint</bdi></button><button id="undo">↶ برگشت یک نوبت</button><button id="resign">تسلیم</button></div>
+<div id="teaching" class="panel" hidden></div><div id="analysis" class="panel" hidden></div>
+<details id="moves"><summary>دفتر حرکات</summary><div id="history"></div></details>
+<button id="another" hidden>بازی بعدی</button></section>
+<section id="stats" hidden><h2>آمار من</h2><p>نتیجهٔ بازی‌های پایان‌یافته، به تفکیک حریف</p><div id="records"></div></section>
+<dialog id="promotion"><h2>ارتقای پیاده</h2><p>مهرهٔ جدید را انتخاب کن.</p><div id="choices"></div><button id="cancel">انصراف</button></dialog>
+<dialog id="confirm"><h2>بازی را واگذار می‌کنی؟</h2><p>این بازی به‌عنوان باخت ثبت می‌شود.</p><button id="yes">تسلیم و دیدن تحلیل</button><button id="no">ادامهٔ بازی</button></dialog>
+</main>
+<pre id="diag" hidden dir="ltr" style="text-align:left;white-space:pre-wrap;font-size:12px;padding:.6rem;background:rgba(0,0,0,.25);border-radius:8px"></pre>
+<script>
+(function(){
+var files=["static/app.js","static/session.js","static/store.js","static/engine.js","static/openings.json","static/style.css","vendor/chess.js","vendor/stockfish-17.1-lite-single-03e3232.js","vendor/stockfish-17.1-lite-single-03e3232.wasm","pieces/wk.svg"];
+function show(t){var d=document.getElementById("diag");d.hidden=false;d.textContent=t;}
+function busy(){var s=document.getElementById("status");return s&&s.textContent.indexOf("در حال اتصال")>-1;}
+window.addEventListener("error",function(e){
+  var t=e.target;
+  if(t&&(t.src||t.href))show("Failed to load: "+(t.src||t.href));
+  else if(e.message&&busy())show("Error: "+e.message);
+},true);
+window.addEventListener("unhandledrejection",function(e){if(busy())show("Error: "+(e.reason&&e.reason.message||e.reason));});
+setTimeout(function(){
+  if(!busy())return;
+  var tg=window.Telegram&&window.Telegram.WebApp;
+  var out=["Still connecting. Diagnostics:","Telegram script: "+(tg?"OK, version "+tg.version:"NOT LOADED"),"CloudStorage: "+(tg&&tg.CloudStorage?"yes":"no"),"Page: "+location.href];
+  show(out.join("\n"));
+  Promise.all(files.map(function(f){return fetch(f,{method:"HEAD",cache:"no-store"}).then(function(r){return f+" -> "+r.status;}).catch(function(){return f+" -> FAILED";});})).then(function(r){show(out.concat(r).join("\n"));});
+},10000);
+})();
+</script>
+</body></html>
